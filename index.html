@@ -96,10 +96,10 @@
 
   .deco { position: absolute; z-index: -1; pointer-events: none; mix-blend-mode: multiply; }
   .deco--blot { top: -18px; right: -54px; width: min(66%, 360px); }
-  .deco--leaves { bottom: -14px; left: -34px; width: min(50%, 260px); }
+  .deco--leaves { bottom: -14px; left: -34px; width: min(42%, 260px); }
 
   /* ---------- Contenido ---------- */
-  .hero { text-align: center; margin-top: clamp(112px, 30vw, 150px); }
+  .hero { text-align: center; margin-top: clamp(30px, 8vw, 44px); }
 
   .celebrate {
     display: flex;
@@ -340,7 +340,7 @@
 
   .finale {
     margin: 30px 0 0;
-    padding-bottom: clamp(130px, 36vw, 160px);
+    padding-bottom: clamp(78px, 21vw, 92px);
     text-align: center;
     font-family: var(--script);
     font-size: clamp(2.4rem, 10.5vw, 3rem);
@@ -349,7 +349,7 @@
     text-wrap: balance;
     position: relative;
   }
-  @media (min-width: 600px) { .finale { padding-bottom: 190px; } .card > .deco--leaves { width: 230px; } }
+  @media (min-width: 600px) { .finale { padding-bottom: 115px; } .card > .deco--leaves { width: 200px; } }
 
   /* ---------- Celulares pequeños ---------- */
   @media (max-width: 380px) {
@@ -812,22 +812,22 @@
   <address class="place reveal" style="font-style:normal">
     <p class="label">Dirección</p>
     <p class="place__street">Calle Siqueiros 156</p>
-    <p class="place__area">La Calera de la Merced</p>
+    <p class="place__area">La Calera de la Merced - Surquillo</p>
     <p class="place__ref">(Ref. Espalda del Hospital Neoplásicas)</p>
     <a class="btn btn--outline js-maps" href="#" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
       Cómo llegar
     </a>
     <p class="place__note">
-      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M12.5 23V9h4.5a4 4 0 0 1 0 8h-4.5"/><path d="M6.8 6.8l18.4 18.4"/></svg>
-      <span><strong>No habrá estacionamiento</strong>Te recomendamos venir en taxi.</span>
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12.5" y="5.5" width="7" height="3.5" rx="1"/><path d="M8.5 15l2-5.2A1.5 1.5 0 0 1 11.9 9h8.2a1.5 1.5 0 0 1 1.4.8l2 5.2"/><rect x="5" y="15" width="22" height="7" rx="2"/><path d="M8 22v3M24 22v3"/><circle cx="10" cy="18.5" r="1.2"/><circle cx="22" cy="18.5" r="1.2"/></svg>
+      <span>Te recomendamos venir en taxi, ya que no contamos con estacionamiento.</span>
     </p>
   </address>
 
   <div class="ornament reveal" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M5 0L10 5L5 10L0 5Z" fill="currentColor"/></svg></div>
 
   <section class="rsvp reveal" aria-label="Confirmación de asistencia">
-    <p class="rsvp__note">Por favor, confirma tu asistencia antes del 3 de noviembre, para poder organizar la comida.</p>
+    <p class="rsvp__note">Por favor, confirma tu asistencia antes del 3 de noviembre, para poder organizar la cena.</p>
     <div id="rsvp-slot">
       <button type="button" class="btn btn--gold" id="open-rsvp" aria-haspopup="dialog">Confirmar asistencia</button>
     </div>
