@@ -157,6 +157,7 @@
     text-transform: none;
     color: var(--gold);
   }
+  .hero__script { color: var(--navy); }
   .hero__script { font-size: clamp(3rem, 14vw, 4rem); line-height: 1.15; }
   .hero__y { margin: -4px 0 4px; font-size: clamp(2rem, 9vw, 2.4rem); line-height: 1; }
 
@@ -229,22 +230,32 @@
     text-transform: uppercase;
   }
   .place__area { margin: 2px 0 0; font-size: 1.2rem; font-style: italic; }
+  .place__ref { margin: 4px 0 18px; font-size: 1.05rem; }
   .place__note {
     display: flex;
     align-items: center;
-    gap: 10px;
-    max-width: 340px;
-    margin: 18px auto 0;
-    padding: 10px 16px;
-    border: 1px solid rgba(185, 143, 79, .45);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, .35);
-    font-size: 1.05rem;
-    font-style: italic;
+    gap: 12px;
+    max-width: 360px;
+    margin: 20px auto 0;
+    padding: 14px 18px;
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    background: var(--navy);
+    color: var(--cream);
+    font-size: 1.08rem;
     line-height: 1.35;
     text-align: left;
+    box-shadow: 0 10px 24px -14px rgba(22, 40, 77, .8);
   }
-  .place__note svg { flex: none; width: 30px; height: 30px; color: var(--gold-deep); }
+  .place__note svg { flex: none; width: 38px; height: 38px; color: var(--gold-light); }
+  .place__note strong {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 1rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
 
   /* ---------- Botones ---------- */
   .btn {
@@ -309,7 +320,7 @@
   .rsvp { text-align: center; margin-top: 8px; }
   .rsvp__note {
     margin: 0 auto 22px;
-    max-width: 22ch;
+    max-width: 28ch;
     font-size: 1.35rem;
     font-style: italic;
     font-weight: 500;
@@ -491,6 +502,11 @@
   .choice:active span { transform: scale(.97); }
   .choice input:checked + span { background: var(--navy); border-color: var(--navy); color: var(--cream); }
   .choices.is-invalid .choice span { border-color: var(--error); }
+
+  .check { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 1.12rem; font-weight: 600; }
+  .check input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--navy); cursor: pointer; }
+  .companion__name { margin-top: 12px; }
+  .companion__name label { display: block; margin-bottom: 6px; font-size: 1rem; font-style: italic; }
 
   @keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
@@ -797,20 +813,21 @@
     <p class="label">Dirección</p>
     <p class="place__street">Calle Siqueiros 156</p>
     <p class="place__area">La Calera de la Merced</p>
-    <p class="place__note">
-      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6h8l1 3"/><path d="M5 17l3-7.5A2 2 0 0 1 9.9 8h12.2a2 2 0 0 1 1.9 1.5L27 17"/><rect x="3" y="17" width="26" height="7" rx="2"/><path d="M6 24v2.5M26 24v2.5"/><circle cx="8.5" cy="20.5" r="1.3"/><circle cx="23.5" cy="20.5" r="1.3"/><path d="M8 13.5h16"/></svg>
-      <span>Te recomendamos venir en taxi, ya que no contamos con estacionamiento.</span>
-    </p>
+    <p class="place__ref">(Ref. Espalda del Hospital Neoplásicas)</p>
     <a class="btn btn--outline js-maps" href="#" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
       Cómo llegar
     </a>
+    <p class="place__note">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M12.5 23V9h4.5a4 4 0 0 1 0 8h-4.5"/><path d="M6.8 6.8l18.4 18.4"/></svg>
+      <span><strong>No habrá estacionamiento</strong>Te recomendamos venir en taxi.</span>
+    </p>
   </address>
 
   <div class="ornament reveal" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M5 0L10 5L5 10L0 5Z" fill="currentColor"/></svg></div>
 
   <section class="rsvp reveal" aria-label="Confirmación de asistencia">
-    <p class="rsvp__note">Confirma tu asistencia antes del 3 de noviembre</p>
+    <p class="rsvp__note">Por favor, confirma tu asistencia antes del 3 de noviembre, para poder organizar la comida.</p>
     <div id="rsvp-slot">
       <button type="button" class="btn btn--gold" id="open-rsvp" aria-haspopup="dialog">Confirmar asistencia</button>
     </div>
@@ -859,6 +876,15 @@
           </div>
           <p class="field__error" id="e-asistencia" aria-live="polite"></p>
         </fieldset>
+
+        <div class="field" id="companion" hidden>
+          <label class="check"><input type="checkbox" id="f-con-acompanante" aria-controls="companion-name"> Iré con un acompañante</label>
+          <div class="companion__name" id="companion-name" hidden>
+            <label for="f-acompanante">Nombre completo del acompañante</label>
+            <input type="text" id="f-acompanante" name="acompanante" autocomplete="off" maxlength="120" aria-describedby="e-acompanante">
+            <p class="field__error" id="e-acompanante" aria-live="polite"></p>
+          </div>
+        </div>
 
 
         <div class="field">
@@ -1053,8 +1079,17 @@
     // ---- Lógica del formulario ----
     form.addEventListener("change", (e) => {
       if (e.target.name === "asistencia") setError("asistencia", "");
+      updateCompanion();
     });
-    ["nombre", "apellido", "telefono"].forEach((name) => {
+    // El acompañante solo aplica si la persona asistirá y marca la casilla.
+    const companionCheck = $("#f-con-acompanante");
+    function updateCompanion() {
+      const going = form.elements.asistencia.value === "si";
+      $("#companion").hidden = !going;
+      $("#companion-name").hidden = !(going && companionCheck.checked);
+      if (!$("#companion-name").hidden && document.activeElement === companionCheck) form.elements.acompanante.focus();
+    }
+    ["nombre", "apellido", "telefono", "acompanante"].forEach((name) => {
       form.elements[name].addEventListener("input", () => setError(name, ""));
     });
     [...form.children].forEach((el, i) => el.style.setProperty("--i", i));
@@ -1099,6 +1134,8 @@
       const telefonoRaw = form.elements.telefono.value.trim();
       const telefono = normalizePhone(telefonoRaw);
       const asistencia = form.elements.asistencia.value;
+      const conAcompanante = asistencia === "si" && companionCheck.checked;
+      const acompanante = conAcompanante ? form.elements.acompanante.value.trim() : "";
       let firstInvalid = null;
 
       if (!nombre) { setError("nombre", "Por favor, escribe tu nombre."); firstInvalid = firstInvalid || form.elements.nombre; }
@@ -1106,6 +1143,7 @@
       if (!telefonoRaw) { setError("telefono", "Por favor, escribe tu teléfono."); firstInvalid = firstInvalid || form.elements.telefono; }
       else if (!telefono) { setError("telefono", "Revisa tu número de teléfono (9 dígitos)."); firstInvalid = firstInvalid || form.elements.telefono; }
       if (!asistencia) { setError("asistencia", "Por favor, cuéntanos si podrás asistir."); firstInvalid = firstInvalid || form.querySelector('input[name="asistencia"]'); }
+      if (conAcompanante && !acompanante) { setError("acompanante", "Escribe el nombre completo de tu acompañante."); firstInvalid = firstInvalid || form.elements.acompanante; }
 
       if (firstInvalid) { firstInvalid.focus(); return null; }
       return {
@@ -1113,6 +1151,7 @@
         apellido,
         telefono,
         asistencia,
+        acompanante,
         mensaje: form.elements.mensaje.value.trim(),
         website: form.elements.website.value,
         enviadoEn: new Date().toISOString()

@@ -11,8 +11,9 @@ const TIMEZONE = 'America/Lima';
 // 3 de noviembre de 2026, 23:59 hora de Lima (UTC-5)
 const DEADLINE = new Date('2026-11-03T23:59:59-05:00');
 // Cambia cuando cambia este código; doGet() la muestra para saber qué versión está publicada.
-const VERSION = 'telefono-v2';
-const HEADERS = ['Fecha y hora', 'Nombre', 'Apellido', 'Teléfono', 'Asistencia', 'Mensaje'];
+const VERSION = 'acompanante-v3';
+// 'Acompañante' va al final para no desordenar las filas que ya existen.
+const HEADERS = ['Fecha y hora', 'Nombre', 'Apellido', 'Teléfono', 'Asistencia', 'Mensaje', 'Acompañante'];
 const PHONE_COL = 4;
 
 function doPost(e) {
@@ -29,6 +30,8 @@ function doPost(e) {
     const telefono = normalizePhone_(data.telefono);
     const asistencia = data.asistencia === 'si' ? 'Sí' : data.asistencia === 'no' ? 'No' : '';
     const mensaje = clean_(data.mensaje, 500);
+    // Solo se guarda si la persona asistirá.
+    const acompanante = asistencia === 'Sí' ? clean_(data.acompanante, 120) : '';
 
     if (!nombre || !apellido || !telefono || !asistencia) return json_({ ok: false, error: 'invalid' });
 
@@ -45,7 +48,8 @@ function doPost(e) {
         apellido,
         "'" + telefono, // el apóstrofo lo guarda como texto
         asistencia,
-        mensaje
+        mensaje,
+        acompanante
       ]);
     } finally {
       lock.releaseLock();
@@ -70,7 +74,7 @@ function probar() {
     postData: {
       contents: JSON.stringify({
         nombre: 'Prueba', apellido: 'Invitación', telefono: '900 000 000',
-        asistencia: 'si', mensaje: 'Fila de prueba'
+        asistencia: 'si', mensaje: 'Fila de prueba', acompanante: 'Acompañante de Prueba'
       })
     }
   });
